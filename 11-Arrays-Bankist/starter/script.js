@@ -74,3 +74,66 @@ const currencies = new Map([
 const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 
 /////////////////////////////////////////////////
+
+// ========== map, filter, reduce ==============
+
+// username = initials of each user
+
+const user = 'Nicholas Sily Vasconcellos';
+
+// Get the intials in lowercase of any user
+function getInitials(word) {
+  return word
+    .toLowerCase() // nicholas sily vasconcellos
+    .split(' ') // [nicholas, sily, vasconcellos]
+    .map(x => x[0]) // [n,s,v]
+    .join(''); // nsv
+}
+
+console.log('\n\n');
+console.log(getInitials(user));
+console.log('\n\n');
+
+// Add the initials as a username prop to each account
+accounts.forEach(acc => (acc['username'] = getInitials(acc.owner)));
+
+console.log('\n\n');
+console.log(accounts);
+console.log('\n\n');
+
+// Get only the deposit movements (> 0)
+
+const deposit = movements.filter(x => x > 0);
+console.log('\n');
+console.log('Deposits:');
+console.log(deposit);
+
+const withdrawals = movements.filter(x => x < 0);
+console.log('\n');
+console.log('Withdrawals: ');
+console.log(withdrawals);
+
+// Get the Net Balance after all movements
+
+const balance = movements.reduce((sum, x) => (sum += x), 0);
+
+console.log('\n');
+console.log('Balance:');
+console.log(balance);
+
+// Set label balance.textContent to the balance, add euro sign
+
+// Get the max value of the result
+
+const max = movements.reduce(
+  (max, curr) => (max = curr > max ? curr : max),
+  movements[0],
+);
+
+// Calculate the display summary
+
+function calcDisplaySummary(movements) {
+  // Positive movements, sum them, place it on the summary-value_in html
+
+  const val = movements.filter(x => x > 0).reduce((sum, x) => (sum += x), 0);
+}
