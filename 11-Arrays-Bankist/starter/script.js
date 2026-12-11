@@ -45,6 +45,7 @@ const labelSumInterest = document.querySelector('.summary__value--interest');
 const labelTimer = document.querySelector('.timer');
 
 const containerApp = document.querySelector('.app');
+containerApp.style.opacity = 1;
 const containerMovements = document.querySelector('.movements');
 
 const btnLogin = document.querySelector('.login__btn');
@@ -79,8 +80,6 @@ const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 
 // username = initials of each user
 
-const user = 'Nicholas Sily Vasconcellos';
-
 // Get the intials in lowercase of any user
 function getInitials(word) {
   return word
@@ -90,10 +89,6 @@ function getInitials(word) {
     .join(''); // nsv
 }
 
-console.log('\n\n');
-console.log(getInitials(user));
-console.log('\n\n');
-
 // Add the initials as a username prop to each account
 accounts.forEach(acc => (acc['username'] = getInitials(acc.owner)));
 
@@ -102,7 +97,6 @@ console.log(accounts);
 console.log('\n\n');
 
 // Get only the deposit movements (> 0)
-
 const deposit = movements.filter(x => x > 0);
 console.log('\n');
 console.log('Deposits:');
@@ -114,8 +108,7 @@ console.log('Withdrawals: ');
 console.log(withdrawals);
 
 // Get the Net Balance after all movements
-
-const balance = movements.reduce((sum, x) => (sum += x), 0);
+const balance = movements.reduce((sum, x) => sum + x, 0);
 
 console.log('\n');
 console.log('Balance:');
@@ -126,7 +119,7 @@ console.log(balance);
 // Get the max value of the result
 
 const max = movements.reduce(
-  (max, curr) => (max = curr > max ? curr : max),
+  (max, curr) => (curr > max ? curr : max),
   movements[0],
 );
 
@@ -135,5 +128,23 @@ const max = movements.reduce(
 function calcDisplaySummary(movements) {
   // Positive movements, sum them, place it on the summary-value_in html
 
-  const val = movements.filter(x => x > 0).reduce((sum, x) => (sum += x), 0);
+  const income = movements.filter(x => x > 0).reduce((sum, x) => (sum += x), 0);
+
+  labelSumIn.textContent = `${income} €`;
+
+  const spent = movements.filter(x => x < 0).reduce((sum, x) => (sum += x), 0);
+  labelSumOut.textContent = `${Math.abs(spent)} €`;
+
+  // Assume interest paid on each deposit, get total interest paid
+  const interest = movements
+    .filter(x => x > 0)
+    .map(x => x * 0.012)
+    .reduce((sum, x) => sum + x, 0);
+
+  labelSumInterest.textContent = `${Math.abs(interest)} €`;
 }
+
+calcDisplaySummary(account1.movements);
+
+// Bad practice to chainmethods that mutate (Reverse, splice)
+// Chaining on huge arrays is bad for performancej

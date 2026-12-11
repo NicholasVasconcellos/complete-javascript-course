@@ -82,15 +82,21 @@ const data2 = [16, 6, 10, 5, 6, 1, 4];
 
 function calcAverageHumanAge(ages) {
   // map to human Ages
-  const humanAges = ages.map(age => (age <= 2 ? 2 * age : 16 + age * 4)); // lol this is jank
+  // const humanAges = ages.map(age => (age <= 2 ? 2 * age : 16 + age * 4)); // lol this is jank
 
-  // Remove those < 18
-  humanAges.filter(x => x < 18);
+  // // Remove those < 18
+  // humanAges.filter(x => x < 18);
 
-  // Get the average
-  const sum = humanAges.reduce((sum, curr) => (sum += curr), 0);
-  console.log('sum = ', sum);
-  return sum / humanAges.length;
+  // // Get the average
+  // const sum = humanAges.reduce((sum, curr) => (sum += curr), 0);
+  // console.log('sum = ', sum);
+  // return sum / humanAges.length;
+
+  // full chain Workflow
+  return ages
+    .map(age => (age <= 2 ? 2 * age : 16 + age * 4))
+    .filter(x => x < 18)
+    .reduce((sum, x, i, arr) => sum + x / arr.lenght, 0); // Nah this is extreme jank
 }
 
 console.log('\n\n');
